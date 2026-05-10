@@ -1,0 +1,170 @@
+============================================================
+=== WTI & MACRO DATA INGESTION WITH SPARK + EDA ===
+============================================================
+Configuration:
+  WTI Ticker   : CL=F
+  Macro Tickers: ['DX-Y.NYB', '^GSPC', '^VIX', '^TNX']
+  Date range   : 2001-01-01 to 2026-05-02
+  Output HDFS  : hdfs://localhost:9000/user/wti_project/cleaned_merged_data.parquet
+Spark session created.
+
+[1/5] Downloading data from Yahoo Finance...
+Download completed in 0.98 seconds.
+
+[2/5] Converting to Spark DataFrames...
+
+========================================
+EDA: RAW WTI DATA (before cleaning)
+========================================
+Row count          : 6,361
+
+Columns:
+  Date                 : TimestampType() | non-null: 6,361 | nulls: 0
+  Price                : DoubleType()    | non-null: 6,361 | nulls: 0
+  Open                 : DoubleType()    | non-null: 6,361 | nulls: 0
+  High                 : DoubleType()    | non-null: 6,361 | nulls: 0
+  Low                  : DoubleType()    | non-null: 6,361 | nulls: 0
+
+Numerical summary (count, mean, stddev, min, max):
+
+  summary                Price                Open                High                 Low
+0   count                 6361                6361                6361                6361
+1    mean    65.30826913986242   65.31718124254117   66.34198081375311    64.2220091162341
+2  stddev   24.429541457232794  24.424434584347015  24.708883248327425  24.112928386846818
+3     min  -37.630001068115234               -14.0    13.6899995803833  -40.31999969482422
+4     max    145.2899932861328  145.19000244140625  147.27000427246094  143.22000122070312
+
+First 2 rows:
+
+Last 2 rows:
+
+========================================
+EDA: RAW MACRO DATA (before cleaning)
+========================================
+Row count          : 6,397
+
+Columns:
+  Date                 : TimestampType() | non-null: 6,397 | nulls: 0
+  USD_Index            : DoubleType()    | non-null: 6,397 | nulls: 0
+  SP500                : DoubleType()    | non-null: 6,397 | nulls: 0
+  US10Y                : DoubleType()    | non-null: 6,397 | nulls: 0
+  VIX                  : DoubleType()    | non-null: 6,397 | nulls: 0
+
+Numerical summary (count, mean, stddev, min, max):
+
+  summary          USD_Index             SP500                US10Y                VIX
+0   count               6397              6397                 6397               6397
+1    mean                NaN               NaN                  NaN                NaN
+2  stddev                NaN               NaN                  NaN                NaN
+3     min  71.33000183105469  676.530029296875  0.49900001287460327  9.140000343322754
+4     max                NaN               NaN                  NaN                NaN
+
+First 2 rows:
+
+Last 2 rows:
+
+[3/5] Cleaning WTI data...
+  - No missing Price values.
+WTI cleaning completed in 4.60 seconds.
+
+========================================
+EDA: CLEANED WTI (no weekends, missing filled)
+========================================
+Row count          : 5,092
+
+Columns:
+  Date                 : DateType()      | non-null: 5,092 | nulls: 0
+  Price                : DoubleType()    | non-null: 5,092 | nulls: 0
+  Open                 : DoubleType()    | non-null: 5,092 | nulls: 0
+  High                 : DoubleType()    | non-null: 5,092 | nulls: 0
+  Low                  : DoubleType()    | non-null: 5,092 | nulls: 0
+
+Numerical summary (count, mean, stddev, min, max):
+
+  summary                Price                Open                High                 Low
+0   count                 5092                5092                5092                5092
+1    mean     65.2560722865369   65.28244695416231   66.31362333095457   64.16845637948515
+2  stddev    24.47634408292771  24.481030381899597  24.759213843667016  24.158268981094977
+3     min  -37.630001068115234               -14.0    13.6899995803833  -40.31999969482422
+4     max    145.2899932861328  145.19000244140625  146.72999572753906  143.22000122070312
+
+First 2 rows:
+
+Last 2 rows:
+
+[4/5] Cleaning macro data...
+Macro cleaning completed in 18.18 seconds.
+
+========================================
+EDA: CLEANED MACRO DATA
+========================================
+Row count          : 5,116
+
+Columns:
+  Date                 : DateType()      | non-null: 5,116 | nulls: 0
+  USD_Index            : DoubleType()    | non-null: 5,116 | nulls: 0
+  SP500                : DoubleType()    | non-null: 5,116 | nulls: 0
+  US10Y                : DoubleType()    | non-null: 5,116 | nulls: 0
+  VIX                  : DoubleType()    | non-null: 5,116 | nulls: 0
+
+Numerical summary (count, mean, stddev, min, max):
+
+  summary          USD_Index             SP500                US10Y                VIX
+0   count               5116              5116                 5116               5116
+1    mean                NaN               NaN                  NaN                NaN
+2  stddev                NaN               NaN                  NaN                NaN
+3     min  71.33000183105469  676.530029296875  0.49900001287460327  9.149999618530273
+4     max                NaN               NaN                  NaN                NaN
+
+First 2 rows:
+
+Last 2 rows:
+
+[5/5] Merging WTI and macro data...
+Join completed in 0.04 seconds.
+
+========================================
+EDA: FINAL MERGED DATA (WTI + Macro)
+========================================
+Row count          : 5,085
+
+Columns:
+  Date                 : DateType()      | non-null: 5,085 | nulls: 0
+  Price                : DoubleType()    | non-null: 5,085 | nulls: 0
+  Open                 : DoubleType()    | non-null: 5,085 | nulls: 0
+  High                 : DoubleType()    | non-null: 5,085 | nulls: 0
+  Low                  : DoubleType()    | non-null: 5,085 | nulls: 0
+  USD_Index            : DoubleType()    | non-null: 5,085 | nulls: 0
+  SP500                : DoubleType()    | non-null: 5,085 | nulls: 0
+  US10Y                : DoubleType()    | non-null: 5,085 | nulls: 0
+  VIX                  : DoubleType()    | non-null: 5,085 | nulls: 0
+
+Numerical summary (count, mean, stddev, min, max):
+
+  summary                Price                Open                High                 Low           USD_Index               SP500                US10Y                VIX
+0   count                 5085                5085                5085                5085                5085                5085                 5085               5085
+1    mean    65.25974633077136   65.28596064737296   66.31760865458111   64.17150440422365   92.24400592005007  2362.3970515518413   3.2147459179133673  19.75885349600013
+2  stddev   24.486798986445383    24.4913215191668  24.769647116874612  24.168505567770143  10.888565609708538  1551.6868138704992   1.1934290187643868  8.431392667368456
+3     min  -37.630001068115234               -14.0    13.6899995803833  -40.31999969482422   71.33000183105469    676.530029296875  0.49900001287460327  9.149999618530273
+4     max    145.2899932861328  145.19000244140625  146.72999572753906  143.22000122070312   120.9000015258789      7209.009765625    5.506999969482422  82.69000244140625
+
+First 2 rows:
+
+Last 2 rows:
+
+Saving final dataset to HDFS: hdfs://localhost:9000/user/wti_project/cleaned_merged_data.parquet
+Write completed in 11.38 seconds.
+
+✅ Verification - reading back first 2 rows from HDFS:
+
+============================================================
+TIMING SUMMARY
+============================================================
+Total execution time         : 0h 5m 40.61s
+  - Download                 : 0.98s
+  - WTI cleaning             : 4.60s
+  - Macro cleaning           : 18.18s
+  - Join                     : 0.04s
+  - Write to HDFS            : 11.38s
+Log saved to: crude-oil-hdfs/logs/ingestion_20260502_133033.log
+INGESTION COMPLETED SUCCESSFULLY

@@ -1,0 +1,70 @@
+============================================================
+=== ROLLING LOWESS + WAVELET DENOISING (PySpark) ===
+============================================================
+Monitor progress at: http://localhost:4040 (Spark UI)
+Configuration:
+  Window size           : 252
+  LOWESS span fraction  : 0.2
+  Wavelet type          : db4
+  Wavelet level         : 1
+  Wavelet threshold mult: 0.5
+
+Loading cleaned data from HDFS...
+Loaded 5085 rows.
+
+[Step 1] Preparing windows...
+  Computing rolling LOWESS trend...
+  LOWESS completed. Rows after warm-up: 5085
+  Saving intermediate LOWESS result to hdfs://localhost:9000/user/wti_project/intermediate_lowess.parquet
+
+[Step 2] Rolling wavelet denoising on residuals...
+
+[Step 3] Augmented Dickey-Fuller test on residuals...
+  ADF Statistic: -14.854349
+  P-value      : 1.757604e-27
+  Critical values:
+    1% : -3.432
+    5% : -2.862
+    10% : -2.567
+  Conclusion   : Stationary
+
+Saving final dataset to hdfs://localhost:9000/user/wti_project/lowess_wavelet_output.parquet
+
+[Step 4] Summary statistics of trend, residual, denoised residual, reconstructed signal:
+
+--- LOWESS_TREND ---
+  summary        Lowess_Trend
+0   count                5085
+1    mean   65.25396515602812
+2  stddev  24.731951473866037
+3     min   6.633854719131705
+4     max  142.96585975958703
+
+--- RESIDUAL ---
+  summary              Residual
+0   count                  5085
+1    mean  0.005781174743144766
+2  stddev     3.177043426578719
+3     min   -46.222418092001135
+4     max    20.957555245659933
+
+--- DENOISED_RESIDUAL ---
+  summary   Denoised_Residual
+0   count                5085
+1    mean                 NaN
+2  stddev                 NaN
+3     min  -46.44212059747768
+4     max                 NaN
+
+--- RECONSTRUCTED_SIGNAL ---
+  summary Reconstructed_Signal
+0   count                 5085
+1    mean                  NaN
+2  stddev                  NaN
+3     min   -37.84970357359178
+4     max                  NaN
+
+============================================================
+TIMING SUMMARY
+============================================================
+Total execution time: 0h 1m 23.38s

@@ -1,0 +1,34 @@
+============================================================
+=== FEATURE ENGINEERING & SPLIT (PySpark) ===
+============================================================
+HDFS input : hdfs://localhost:9000/user/wti_project/lowess_wavelet_output.parquet
+HDFS output: hdfs://localhost:9000/user/wti_project/splits
+Features to lag: ['Price', 'Lowess_Trend', 'Reconstructed_Signal', 'USD_Index', 'SP500', 'US10Y', 'VIX']
+
+[1/5] Loading enriched data from HDFS...
+Loaded 5085 rows. Date range: 2001-01-02 to 2026-04-30
+
+[2/5] Creating lag features...
+Number of feature columns: 7
+Rows after dropping null lags: 5083
+
+[3/5] Chronological split into train / test / unseen...
+Train rows   : 4066 (80.0%)
+Test rows    : 508 (10.0%)
+Unseen rows  : 509 (10.0%)
+
+[4/5] Winsorization (clipping outliers at 1st and 99th percentiles from train)...
+
+[5/5] Min‑Max scaling (fit on train, transform all splits)...
+
+Saving splits to HDFS: hdfs://localhost:9000/user/wti_project/splits
+Scaler metadata saved to hdfs://localhost:9000/user/wti_project/scalers/scaler_meta.json
+
+Sample rows from TRAIN split (scaled):
+
+Sample rows from TEST split (scaled):
+
+============================================================
+TIMING SUMMARY
+============================================================
+Total execution time: 0h 0m 36.99s

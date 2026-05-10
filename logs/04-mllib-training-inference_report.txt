@@ -1,0 +1,45 @@
+============================================================
+=== MLlib MODEL TRAINING & INFERENCE ===
+============================================================
+
+[1/6] Loading splits from HDFS...
+Feature columns: ['Target_Price', 'Lag1_Price', 'Lag1_Lowess_Trend', 'Lag1_Reconstructed_Signal', 'Lag1_USD_Index', 'Lag1_SP500', 'Lag1_US10Y', 'Lag1_VIX']
+Train rows: 4066, Test rows: 508, Unseen rows: 509
+
+[2/6] Computing inverse scaling for real price conversion...
+Original target range: min = -37.63, max = 145.29
+
+[3/6] Assembling feature vectors...
+
+[4/6] Training models...
+   Training LinearRegression...
+      RMSE: 0.5520, MAE: 0.4030, MAPE: 0.47%
+      Model saved to hdfs://localhost:9000/user/wti_project/mllib_models/LinearRegression
+   Training RandomForest...
+      RMSE: 2.2884, MAE: 1.4072, MAPE: 1.59%
+      Model saved to hdfs://localhost:9000/user/wti_project/mllib_models/RandomForest
+   Training GBT...
+      RMSE: 2.9889, MAE: 1.5445, MAPE: 1.66%
+      Model saved to hdfs://localhost:9000/user/wti_project/mllib_models/GBT
+
+[5/6] Inference on unseen data (real price conversion)...
+   Predictions for LinearRegression saved to hdfs://localhost:9000/user/wti_project/predictions/unseen_LinearRegression
+   Sample predictions (first 3 rows):
+   Predictions for RandomForest saved to hdfs://localhost:9000/user/wti_project/predictions/unseen_RandomForest
+   Sample predictions (first 3 rows):
+   Predictions for GBT saved to hdfs://localhost:9000/user/wti_project/predictions/unseen_GBT
+   Sample predictions (first 3 rows):
+
+[6/6] Saving evaluation metrics...
+Metrics saved to hdfs://localhost:9000/user/wti_project/evaluations/mllib_metrics.csv
+
+Final Metrics Table:
+           Model     RMSE      MAE  MAPE (%)
+LinearRegression 0.551989 0.402992  0.474432
+    RandomForest 2.288394 1.407184  1.587287
+             GBT 2.988930 1.544464  1.657131
+
+============================================================
+TIMING SUMMARY
+============================================================
+Total execution time: 0h 0m 38.74s

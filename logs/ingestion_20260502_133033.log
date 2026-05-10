@@ -1,0 +1,178 @@
+2026-05-02 13:30:33,813 - INFO - ============================================================
+2026-05-02 13:30:33,814 - INFO - === WTI & MACRO DATA INGESTION WITH SPARK + EDA ===
+2026-05-02 13:30:33,814 - INFO - ============================================================
+2026-05-02 13:30:33,814 - INFO - Configuration:
+2026-05-02 13:30:33,814 - INFO -   WTI Ticker   : CL=F
+2026-05-02 13:30:33,814 - INFO -   Macro Tickers: ['DX-Y.NYB', '^GSPC', '^VIX', '^TNX']
+2026-05-02 13:30:33,814 - INFO -   Date range   : 2001-01-01 to 2026-05-02
+2026-05-02 13:30:33,814 - INFO -   Output HDFS  : hdfs://localhost:9000/user/wti_project/cleaned_merged_data.parquet
+2026-05-02 13:30:35,451 - INFO - Spark session created.
+2026-05-02 13:30:35,456 - INFO - 
+[1/5] Downloading data from Yahoo Finance...
+2026-05-02 13:30:36,439 - INFO - Download completed in 0.98 seconds.
+2026-05-02 13:30:36,441 - INFO - 
+[2/5] Converting to Spark DataFrames...
+2026-05-02 13:30:39,159 - INFO - 
+========================================
+2026-05-02 13:30:39,160 - INFO - EDA: RAW WTI DATA (before cleaning)
+2026-05-02 13:30:39,160 - INFO - ========================================
+2026-05-02 13:30:45,459 - INFO - Row count          : 6,361
+2026-05-02 13:30:45,459 - INFO - 
+Columns:
+2026-05-02 13:30:50,172 - INFO -   Date                 : TimestampType() | non-null: 6,361 | nulls: 0
+2026-05-02 13:30:54,786 - INFO -   Price                : DoubleType()    | non-null: 6,361 | nulls: 0
+2026-05-02 13:30:59,453 - INFO -   Open                 : DoubleType()    | non-null: 6,361 | nulls: 0
+2026-05-02 13:31:04,143 - INFO -   High                 : DoubleType()    | non-null: 6,361 | nulls: 0
+2026-05-02 13:31:08,759 - INFO -   Low                  : DoubleType()    | non-null: 6,361 | nulls: 0
+2026-05-02 13:31:08,759 - INFO - 
+Numerical summary (count, mean, stddev, min, max):
+2026-05-02 13:31:19,793 - INFO - 
+  summary                Price                Open                High                 Low
+0   count                 6361                6361                6361                6361
+1    mean    65.30826913986242   65.31718124254117   66.34198081375311    64.2220091162341
+2  stddev   24.429541457232794  24.424434584347015  24.708883248327425  24.112928386846818
+3     min  -37.630001068115234               -14.0    13.6899995803833  -40.31999969482422
+4     max    145.2899932861328  145.19000244140625  147.27000427246094  143.22000122070312
+2026-05-02 13:31:19,793 - INFO - 
+First 2 rows:
+2026-05-02 13:31:20,558 - INFO - 
+Last 2 rows:
+2026-05-02 13:31:25,145 - INFO - 
+========================================
+2026-05-02 13:31:25,145 - INFO - EDA: RAW MACRO DATA (before cleaning)
+2026-05-02 13:31:25,145 - INFO - ========================================
+2026-05-02 13:31:29,672 - INFO - Row count          : 6,397
+2026-05-02 13:31:29,672 - INFO - 
+Columns:
+2026-05-02 13:31:34,184 - INFO -   Date                 : TimestampType() | non-null: 6,397 | nulls: 0
+2026-05-02 13:31:38,721 - INFO -   USD_Index            : DoubleType()    | non-null: 6,397 | nulls: 0
+2026-05-02 13:31:43,242 - INFO -   SP500                : DoubleType()    | non-null: 6,397 | nulls: 0
+2026-05-02 13:31:47,779 - INFO -   US10Y                : DoubleType()    | non-null: 6,397 | nulls: 0
+2026-05-02 13:31:52,333 - INFO -   VIX                  : DoubleType()    | non-null: 6,397 | nulls: 0
+2026-05-02 13:31:52,334 - INFO - 
+Numerical summary (count, mean, stddev, min, max):
+2026-05-02 13:32:01,585 - INFO - 
+  summary          USD_Index             SP500                US10Y                VIX
+0   count               6397              6397                 6397               6397
+1    mean                NaN               NaN                  NaN                NaN
+2  stddev                NaN               NaN                  NaN                NaN
+3     min  71.33000183105469  676.530029296875  0.49900001287460327  9.140000343322754
+4     max                NaN               NaN                  NaN                NaN
+2026-05-02 13:32:01,585 - INFO - 
+First 2 rows:
+2026-05-02 13:32:02,251 - INFO - 
+Last 2 rows:
+2026-05-02 13:32:06,766 - INFO - 
+[3/5] Cleaning WTI data...
+2026-05-02 13:32:11,364 - INFO -   - No missing Price values.
+2026-05-02 13:32:11,364 - INFO - WTI cleaning completed in 4.60 seconds.
+2026-05-02 13:32:11,364 - INFO - 
+========================================
+2026-05-02 13:32:11,364 - INFO - EDA: CLEANED WTI (no weekends, missing filled)
+2026-05-02 13:32:11,365 - INFO - ========================================
+2026-05-02 13:32:15,891 - INFO - Row count          : 5,092
+2026-05-02 13:32:15,891 - INFO - 
+Columns:
+2026-05-02 13:32:20,435 - INFO -   Date                 : DateType()      | non-null: 5,092 | nulls: 0
+2026-05-02 13:32:25,101 - INFO -   Price                : DoubleType()    | non-null: 5,092 | nulls: 0
+2026-05-02 13:32:29,635 - INFO -   Open                 : DoubleType()    | non-null: 5,092 | nulls: 0
+2026-05-02 13:32:34,238 - INFO -   High                 : DoubleType()    | non-null: 5,092 | nulls: 0
+2026-05-02 13:32:38,805 - INFO -   Low                  : DoubleType()    | non-null: 5,092 | nulls: 0
+2026-05-02 13:32:38,806 - INFO - 
+Numerical summary (count, mean, stddev, min, max):
+2026-05-02 13:32:48,046 - INFO - 
+  summary                Price                Open                High                 Low
+0   count                 5092                5092                5092                5092
+1    mean     65.2560722865369   65.28244695416231   66.31362333095457   64.16845637948515
+2  stddev    24.47634408292771  24.481030381899597  24.759213843667016  24.158268981094977
+3     min  -37.630001068115234               -14.0    13.6899995803833  -40.31999969482422
+4     max    145.2899932861328  145.19000244140625  146.72999572753906  143.22000122070312
+2026-05-02 13:32:48,047 - INFO - 
+First 2 rows:
+2026-05-02 13:32:48,718 - INFO - 
+Last 2 rows:
+2026-05-02 13:32:53,260 - INFO - 
+[4/5] Cleaning macro data...
+2026-05-02 13:33:11,436 - INFO - Macro cleaning completed in 18.18 seconds.
+2026-05-02 13:33:11,436 - INFO - 
+========================================
+2026-05-02 13:33:11,436 - INFO - EDA: CLEANED MACRO DATA
+2026-05-02 13:33:11,436 - INFO - ========================================
+2026-05-02 13:33:15,973 - INFO - Row count          : 5,116
+2026-05-02 13:33:15,973 - INFO - 
+Columns:
+2026-05-02 13:33:20,520 - INFO -   Date                 : DateType()      | non-null: 5,116 | nulls: 0
+2026-05-02 13:33:25,051 - INFO -   USD_Index            : DoubleType()    | non-null: 5,116 | nulls: 0
+2026-05-02 13:33:29,565 - INFO -   SP500                : DoubleType()    | non-null: 5,116 | nulls: 0
+2026-05-02 13:33:34,074 - INFO -   US10Y                : DoubleType()    | non-null: 5,116 | nulls: 0
+2026-05-02 13:33:38,585 - INFO -   VIX                  : DoubleType()    | non-null: 5,116 | nulls: 0
+2026-05-02 13:33:38,585 - INFO - 
+Numerical summary (count, mean, stddev, min, max):
+2026-05-02 13:33:47,781 - INFO - 
+  summary          USD_Index             SP500                US10Y                VIX
+0   count               5116              5116                 5116               5116
+1    mean                NaN               NaN                  NaN                NaN
+2  stddev                NaN               NaN                  NaN                NaN
+3     min  71.33000183105469  676.530029296875  0.49900001287460327  9.149999618530273
+4     max                NaN               NaN                  NaN                NaN
+2026-05-02 13:33:47,781 - INFO - 
+First 2 rows:
+2026-05-02 13:33:48,450 - INFO - 
+Last 2 rows:
+2026-05-02 13:33:52,942 - INFO - 
+[5/5] Merging WTI and macro data...
+2026-05-02 13:33:52,979 - INFO - Join completed in 0.04 seconds.
+2026-05-02 13:33:52,979 - INFO - 
+========================================
+2026-05-02 13:33:52,979 - INFO - EDA: FINAL MERGED DATA (WTI + Macro)
+2026-05-02 13:33:52,979 - INFO - ========================================
+2026-05-02 13:34:02,655 - INFO - Row count          : 5,085
+2026-05-02 13:34:02,655 - INFO - 
+Columns:
+2026-05-02 13:34:10,951 - INFO -   Date                 : DateType()      | non-null: 5,085 | nulls: 0
+2026-05-02 13:34:19,818 - INFO -   Price                : DoubleType()    | non-null: 5,085 | nulls: 0
+2026-05-02 13:34:28,686 - INFO -   Open                 : DoubleType()    | non-null: 5,085 | nulls: 0
+2026-05-02 13:34:35,962 - INFO -   High                 : DoubleType()    | non-null: 5,085 | nulls: 0
+2026-05-02 13:34:46,468 - INFO -   Low                  : DoubleType()    | non-null: 5,085 | nulls: 0
+2026-05-02 13:34:56,050 - INFO -   USD_Index            : DoubleType()    | non-null: 5,085 | nulls: 0
+2026-05-02 13:35:05,246 - INFO -   SP500                : DoubleType()    | non-null: 5,085 | nulls: 0
+2026-05-02 13:35:14,682 - INFO -   US10Y                : DoubleType()    | non-null: 5,085 | nulls: 0
+2026-05-02 13:35:23,912 - INFO -   VIX                  : DoubleType()    | non-null: 5,085 | nulls: 0
+2026-05-02 13:35:23,912 - INFO - 
+Numerical summary (count, mean, stddev, min, max):
+2026-05-02 13:35:43,492 - INFO - 
+  summary                Price                Open                High                 Low           USD_Index               SP500                US10Y                VIX
+0   count                 5085                5085                5085                5085                5085                5085                 5085               5085
+1    mean    65.25974633077136   65.28596064737296   66.31760865458111   64.17150440422365   92.24400592005007  2362.3970515518413   3.2147459179133673  19.75885349600013
+2  stddev   24.486798986445383    24.4913215191668  24.769647116874612  24.168505567770143  10.888565609708538  1551.6868138704992   1.1934290187643868  8.431392667368456
+3     min  -37.630001068115234               -14.0    13.6899995803833  -40.31999969482422   71.33000183105469    676.530029296875  0.49900001287460327  9.149999618530273
+4     max    145.2899932861328  145.19000244140625  146.72999572753906  143.22000122070312   120.9000015258789      7209.009765625    5.506999969482422  82.69000244140625
+2026-05-02 13:35:43,492 - INFO - 
+First 2 rows:
+2026-05-02 13:35:52,988 - INFO - 
+Last 2 rows:
+2026-05-02 13:36:02,564 - INFO - 
+Saving final dataset to HDFS: hdfs://localhost:9000/user/wti_project/cleaned_merged_data.parquet
+2026-05-02 13:36:13,944 - INFO - Write completed in 11.38 seconds.
+2026-05-02 13:36:13,945 - INFO - 
+✅ Verification - reading back first 2 rows from HDFS:
+2026-05-02 13:36:14,420 - INFO - 
+============================================================
+2026-05-02 13:36:14,420 - INFO - TIMING SUMMARY
+2026-05-02 13:36:14,420 - INFO - ============================================================
+2026-05-02 13:36:14,420 - INFO - Total execution time         : 0h 5m 40.61s
+2026-05-02 13:36:14,420 - INFO -   - Download                 : 0.98s
+2026-05-02 13:36:14,421 - INFO -   - WTI cleaning             : 4.60s
+2026-05-02 13:36:14,421 - INFO -   - Macro cleaning           : 18.18s
+2026-05-02 13:36:14,421 - INFO -   - Join                     : 0.04s
+2026-05-02 13:36:14,421 - INFO -   - Write to HDFS            : 11.38s
+2026-05-02 13:36:14,421 - INFO - Log saved to: crude-oil-hdfs/logs/ingestion_20260502_133033.log
+2026-05-02 13:36:14,421 - INFO - INGESTION COMPLETED SUCCESSFULLY
+2026-05-02 13:36:14,421 - INFO - 
+[Report saved to: crude-oil-hdfs/logs/01-data-ingestion_report.txt]
+2026-05-02 13:36:17,916 - INFO - [HDFS] Uploaded ingestion_20260502_133033.log -> /user/wti_project/logs/ingestion_20260502_133033.log
+2026-05-02 13:36:21,392 - INFO - [HDFS] Uploaded 01-data-ingestion_report.txt -> /user/wti_project/logs/01-data-ingestion_report.txt
+2026-05-02 13:36:21,392 - INFO - 
+✅ Logs and reports also saved to HDFS under /user/wti_project/logs/
+2026-05-02 13:36:21,392 - INFO -    View via: http://localhost:9870 (Browse directory /user/wti_project/logs)
+2026-05-02 13:36:21,392 - INFO - Closing down clientserver connection
